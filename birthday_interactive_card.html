@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffd9e8">
+<title>ถึงคนพิเศษ ♡</title>
+<style>
+:root{--pink:#f7a9cb;--deep:#e85b9a;--soft:#fff1f7;--ink:#75445c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;color:var(--ink);overflow-x:hidden;background:radial-gradient(circle at 20% 10%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#ffeaf3,#ffd3e5 55%,#fff0f7)}
+.hearts span{position:fixed;bottom:-50px;color:#f18db9;opacity:.45;animation:float linear infinite;pointer-events:none}
+.hearts span:nth-child(1){left:8%;font-size:25px;animation-duration:12s}.hearts span:nth-child(2){left:25%;font-size:17px;animation-duration:15s;animation-delay:2s}.hearts span:nth-child(3){left:48%;font-size:30px;animation-duration:13s;animation-delay:4s}.hearts span:nth-child(4){left:70%;font-size:20px;animation-duration:16s;animation-delay:1s}.hearts span:nth-child(5){left:90%;font-size:28px;animation-duration:14s;animation-delay:3s}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.wrap{width:min(94vw,560px);margin:0 auto;padding:34px 0 48px;text-align:center;position:relative}
+h1{font-size:clamp(28px,7vw,42px);margin:8px 0 5px;color:#d94e91;text-shadow:0 2px #fff}
+.sub{margin:0 0 22px;font-size:14px;color:#a65c7c}
+.card{background:#fff9fc;border:2px solid #f6b5d1;border-radius:28px;padding:22px 18px 25px;box-shadow:0 16px 45px #c75b8b25;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:8px;border:1px dashed #f4b4d0;border-radius:21px;pointer-events:none}
+.cake-stage{height:225px;display:grid;place-items:center;position:relative}
+.cake{width:180px;height:160px;position:relative;filter:drop-shadow(0 10px 7px #b8798c25);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.plate{position:absolute;bottom:0;left:0;width:180px;height:18px;border-radius:50%;background:linear-gradient(#fff,#f5dce8);border:1px solid #edc4d6}
+.bodycake{position:absolute;bottom:12px;left:15px;width:150px;height:112px;border-radius:48% 48% 40% 40%;background:radial-gradient(circle at 25% 25%,#fff 0 4px,transparent 5px),radial-gradient(circle at 55% 18%,#fff 0 5px,transparent 6px),radial-gradient(circle at 78% 32%,#fff 0 4px,transparent 5px),radial-gradient(circle at 40% 55%,#fff 0 5px,transparent 6px),radial-gradient(circle at 70% 65%,#fff 0 5px,transparent 6px),linear-gradient(145deg,#fff,#f5eaf0);background-size:25px 24px,28px 28px,25px 25px,27px 27px,28px 28px,auto;border:2px solid #eadde3}
+.crest{position:absolute;top:0;left:73px;width:35px;height:30px;background:#e93446;border-radius:70% 20% 65% 25%;transform:rotate(-22deg);box-shadow:10px 4px 0 -3px #f15a5e}
+.beak{position:absolute;top:62px;left:80px;width:20px;height:16px;background:#ffca42;clip-path:polygon(0 0,100% 0,50% 100%)}
+.eye{position:absolute;top:91px;width:9px;height:12px;border-radius:50%;background:#49313b}.eye.left{left:56px}.eye.right{right:56px}
+.blush{position:absolute;top:105px;width:19px;height:10px;border-radius:50%;background:#f5a4b7;opacity:.8}.blush.left{left:35px}.blush.right{right:35px}
+.mouth{position:absolute;top:109px;left:86px;width:9px;height:7px;border-bottom:2px solid #9d526c;border-radius:50%}
+.wing{position:absolute;top:82px;width:23px;height:28px;background:#fff;border:1px solid #eee0e7;border-radius:70% 30% 70% 30%}.wing.left{left:11px;transform:rotate(25deg)}.wing.right{right:11px;transform:scaleX(-1) rotate(25deg)}
+.envelope-area{margin:8px auto 0;min-height:170px;display:grid;place-items:center;perspective:900px}
+.envelope{width:min(280px,78vw);height:155px;position:relative;cursor:pointer;filter:drop-shadow(0 8px 12px #b95e8730);transition:transform .3s}
+.envelope:hover{transform:translateY(-3px)}
+.env-back{position:absolute;inset:0;background:#f7a9ca;border-radius:8px}
+.letter{position:absolute;left:8%;width:84%;height:125px;bottom:7px;background:#fffafd;border:1px solid #f3c4d8;border-radius:5px;padding:15px 12px;transition:transform .85s cubic-bezier(.2,.8,.2,1),bottom .85s;z-index:1;overflow:hidden}
+.letter strong{display:block;color:#d94e91;margin-bottom:7px;font-size:17px}
+.letter p{font-size:12px;line-height:1.65;margin:0;white-space:pre-wrap}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f8b5d1,#ee8fb9);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3;border-radius:8px}
+.flap{position:absolute;top:0;left:0;width:100%;height:85px;background:#fbd0e2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:70px;transform:translateX(-50%);font-size:28px;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .letter{transform:translateY(-112px);bottom:7px;z-index:2}
+.envelope.open .seal{opacity:0}
+.hint{font-size:12px;color:#b66c8b;margin:7px 0 0}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+button{border:0;border-radius:999px;padding:11px 18px;background:#e85b9a;color:white;font-weight:700;font-size:14px;box-shadow:0 5px 12px #e85b9a35;cursor:pointer}
+button.secondary{background:#fff;color:#cf5289;border:1px solid #f1b4d0;box-shadow:none}
+.panel{margin:20px auto 0;text-align:left;background:#fff9fc;border:1px solid #f3bfd5;border-radius:18px;padding:15px;max-width:430px}
+.panel h2{font-size:16px;color:#d94e91;margin:0 0 10px}
+label{font-size:12px;font-weight:700;display:block;margin:9px 0 5px}
+input,textarea{width:100%;border:1px solid #edc1d5;border-radius:10px;padding:10px;font:inherit;font-size:14px;background:white;color:#75445c}
+textarea{min-height:76px;resize:vertical}
+.qrwrap{text-align:center;margin-top:14px}
+#qrcode{display:inline-block;background:white;padding:10px;border-radius:12px;min-width:20px}
+#qrcode img{display:block}
+.note{font-size:11px;line-height:1.6;color:#a36b83;margin:10px 0 0}
+footer{font-size:11px;color:#bd7c99;margin-top:20px}
+@media(max-width:380px){.card{padding:17px 10px}.cake-stage{height:205px}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true"><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div>
+<main class="wrap">
+  <div style="font-size:25px">୨୧ ♡ ୨୧</div>
+  <h1 id="headline">ถึงคนพิเศษ</h1>
+  <p class="sub">มีอะไรเล็ก ๆ อยากมอบให้เธอ 💗</p>
+  <section class="card">
+    <div class="cake-stage">
+      <div class="cake" aria-label="เค้กไก่น้อยน่ารัก">
+        <div class="plate"></div><div class="bodycake"></div><div class="crest"></div><div class="beak"></div>
+        <div class="eye left"></div><div class="eye right"></div><div class="blush left"></div><div class="blush right"></div><div class="mouth"></div>
+        <div class="wing left"></div><div class="wing right"></div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#d86b9b;margin:-3px 0 2px">꒰ เค้กก้อนนี้ทำมาเพื่อเธอ ꒱</div>
+    <div class="envelope-area">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="เปิดจดหมาย">
+        <div class="env-back"></div>
+        <div class="letter"><strong id="letterTitle">ถึงคนพิเศษ ♡</strong><p id="letterText">ขอให้วันนี้เป็นวันที่น่ารักและเต็มไปด้วยรอยยิ้ม
+ขอบคุณที่เข้ามาเป็นเรื่องดี ๆ ในชีวิตนะ
+ขอให้มีความสุขมาก ๆ ในทุกวันเลย 💗</p></div>
+        <div class="env-front"></div><div class="flap"></div><div class="seal">♡</div>
+      </div>
+    </div>
+    <p class="hint" id="hint">แตะที่ซองจดหมายเพื่อเปิดอ่านข้อความ</p>
+    <div class="actions">
+      <button id="openBtn">เปิดจดหมาย 💌</button>
+      <button class="secondary" id="againBtn">ปิดจดหมาย</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>ปรับแต่งการ์ดของคุณ ✨</h2>
+    <label for="to">ข้อความขึ้นต้น</label><input id="to" value="ถึงคนพิเศษ">
+    <label for="msg">ข้อความในจดหมาย</label><textarea id="msg">ขอให้วันนี้เป็นวันที่น่ารักและเต็มไปด้วยรอยยิ้ม
+ขอบคุณที่เข้ามาเป็นเรื่องดี ๆ ในชีวิตนะ
+ขอให้มีความสุขมาก ๆ ในทุกวันเลย 💗</textarea>
+    <label for="from">ลงชื่อจาก</label><input id="from" value="จากคนที่คิดถึง ♡">
+    <button id="applyBtn" style="width:100%;margin-top:12px">อัปเดตข้อความ</button>
+  </section>
+  <section class="panel">
+    <h2>สร้าง QR Code สำหรับแชร์ 📱</h2>
+    <label for="pageUrl">ลิงก์หน้าเว็บหลังจากนำไปเผยแพร่แล้ว</label>
+    <input id="pageUrl" type="url" placeholder="https://yourname.github.io/birthday-card/">
+    <button id="qrBtn" style="width:100%;margin-top:12px">สร้าง QR Code</button>
+    <div class="qrwrap"><div id="qrcode"></div></div>
+    <p class="note">หมายเหตุ: QR Code ต้องใช้ลิงก์เว็บที่เผยแพร่แล้ว คนอื่นจึงจะสแกนเปิดได้ การเปิดไฟล์ HTML จากมือถือหรือส่งไฟล์ให้กันโดยตรงยังไม่ทำให้ QR ใช้งานผ่านอินเทอร์เน็ต</p>
+  </section>
+  <footer>made with love ♡</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const envelope=document.getElementById('envelope');
+const hint=document.getElementById('hint');
+function toggleLetter(force){const open=typeof force==='boolean'?force:!envelope.classList.contains('open');envelope.classList.toggle('open',open);hint.textContent=open?'อ่านข้อความดี ๆ ที่ตั้งใจเขียนให้เธอ 💗':'แตะที่ซองจดหมายเพื่อเปิดอ่านข้อความ';}
+envelope.addEventListener('click',()=>toggleLetter());
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLetter();}});
+document.getElementById('openBtn').onclick=()=>toggleLetter(true);
+document.getElementById('againBtn').onclick=()=>toggleLetter(false);
+document.getElementById('applyBtn').onclick=()=>{
+ const to=document.getElementById('to').value.trim()||'ถึงคนพิเศษ';
+ document.getElementById('headline').textContent=to;
+ document.getElementById('letterTitle').textContent=to+' ♡';
+ document.getElementById('letterText').textContent=document.getElementById('msg').value+'\n\n'+(document.getElementById('from').value.trim());
+};
+document.getElementById('qrBtn').onclick=()=>{
+ const url=document.getElementById('pageUrl').value.trim();
+ const box=document.getElementById('qrcode');box.innerHTML='';
+ if(!/^https?:\/\//i.test(url)){box.textContent='กรุณาใส่ลิงก์เว็บไซต์ที่ขึ้นต้นด้วย https://';return;}
+ if(typeof QRCode==='undefined'){box.textContent='โหลดตัวสร้าง QR Code ไม่สำเร็จ กรุณาต่ออินเทอร์เน็ตแล้วลองใหม่';return;}
+ new QRCode(box,{text:url,width:190,height:190,colorDark:'#713d57',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+};
+</script>
+</body>
+</html>
